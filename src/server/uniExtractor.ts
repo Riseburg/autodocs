@@ -52,7 +52,7 @@ export interface GrabUniversityResponse {
 }
 
 const MAX_REDIRECTS = 3;
-const MAX_LOGO_BYTES = 512 * 1024;
+const MAX_LOGO_BYTES = 1024 * 1024;
 const MAX_HTML_BYTES = 1536 * 1024;
 
 function isPrivateIpv4(a: number, b: number): boolean {
@@ -1036,7 +1036,7 @@ async function fetchLogoDataUrl(
   fetcher: typeof fetch,
   hostCheck?: HostCheckFn,
 ): Promise<string | undefined> {
-  for (const candidate of candidates.slice(0, 4)) {
+  for (const candidate of candidates.slice(0, 8)) {
     try {
       const url = validatePublicUrl(candidate);
       const { response } = await safeFetch(url, fetcher, 4000, hostCheck);
@@ -1044,14 +1044,23 @@ async function fetchLogoDataUrl(
         await response.body?.cancel();
         continue;
       }
-      const contentType = response.headers.get('content-type') ?? '';
-      if (!contentType.startsWith('image/')) {
+      const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
+      const lowerPath = url.pathname.toLowerCase();
+      const isImageExt = /\.(png|jpe?g|svg|webp|gif|ico)$/.test(lowerPath);
+      if (
+        !contentType.startsWith('image/') &&
+        !(contentType.includes('octet-stream') && isImageExt)
+      ) {
         await response.body?.cancel();
         continue;
       }
       const bytes = await readBoundedBytes(response, MAX_LOGO_BYTES, 4000);
       if (bytes.byteLength === 0) continue;
-      const mime = contentType.split(';')[0].trim();
+      const mime = contentType.startsWith('image/')
+        ? contentType.split(';')[0].trim()
+        : lowerPath.endsWith('.svg')
+          ? 'image/svg+xml'
+          : 'image/png';
       return `data:${mime};base64,${arrayBufferToBase64(bytes.buffer as ArrayBuffer)}`;
     } catch {
       // try next candidate
