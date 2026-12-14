@@ -3,7 +3,7 @@ import {
   grabFacultyFromUrl,
   grabUniversityInfo,
   isPrivateOrReservedHost,
-} from '../src/server/uniExtractor';
+} from '../src/server/uniExtractor.js';
 
 async function verifyPublicHost(hostname: string): Promise<void> {
   if (isPrivateOrReservedHost(hostname)) {
