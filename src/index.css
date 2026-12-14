@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+}
+
+.canvas-dot-grid {
+  background-color: #12151c;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.font-signature-cursive {
+  font-family: 'Great Vibes', 'Alex Brush', cursive;
+}
+
+.font-signature-serif {
+  font-family: 'Merriweather', Georgia, serif;
+  font-style: italic;
+}
+
+.font-signature-sans {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.font-doc-serif {
+  font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
+}
+
+/* Custom thin dark scrollbars for sidebar & canvas */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #141720;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f3545;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475069;
+}
