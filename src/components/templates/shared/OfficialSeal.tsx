@@ -311,7 +311,7 @@ export const UniversityLogo: React.FC<UniversityLogoProps> = ({
           alt={`${universityName} logo`}
           onLoad={handleLoad}
           style={{ height: size, maxWidth: Math.round(size * 2.8) }}
-          className="w-auto object-contain shrink-0"
+          className="w-auto object-contain shrink-0 drop-shadow-[0_0_1.5px_rgba(15,23,42,0.5)]"
         />
       );
     }
@@ -327,7 +327,7 @@ export const UniversityLogo: React.FC<UniversityLogoProps> = ({
         alt={`${universityName} logo`}
         onLoad={handleLoad}
         style={{ width: size, height: size }}
-        className={`object-contain shrink-0 ${boxClass}`}
+        className={`object-contain shrink-0 drop-shadow-[0_0_1.5px_rgba(15,23,42,0.5)] ${boxClass}`}
       />
     );
   }
