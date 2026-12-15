@@ -19,6 +19,7 @@ export interface GrabbedStyleHints {
   signatureFont?: SignatureFont;
   sealStyle?: SealStyle;
   idCardSubtitle?: string;
+  headingFont?: 'serif' | 'sans';
 }
 
 export interface GrabbedUniversityData {
@@ -1498,6 +1499,17 @@ export async function grabUniversityInfo(
   ]);
 
   const combinedCss = cssTexts.join('\n');
+  const headingFontMatch =
+    /(?:h1|h2|--font-heading|--font-serif)[^{]*\{[^}]*font-family\s*:\s*([^;}{]+)/i.exec(
+      `${homeHtml}\n${combinedCss}`,
+    );
+  const detectedHeadingFont: 'serif' | 'sans' | undefined = headingFontMatch
+    ? /georgia|merriweather|garamond|times|playfair|baskerville|crimson|libre|serif/i.test(
+        headingFontMatch[1],
+      ) && !/sans-serif/i.test(headingFontMatch[1])
+      ? 'serif'
+      : 'sans'
+    : undefined;
   const mergedColors = extractColorsFromCss(
     combinedCss,
     [meta.primaryColor, meta.secondaryColor].filter((c): c is string => Boolean(c)),
@@ -1584,7 +1596,10 @@ export async function grabUniversityInfo(
           ]),
         ),
       },
-      styleHints: llm?.styleHints,
+      styleHints: {
+        ...llm?.styleHints,
+        headingFont: llm?.styleHints?.headingFont ?? detectedHeadingFont,
+      },
     },
   };
 }

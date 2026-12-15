@@ -138,7 +138,7 @@ export const AdmissionLetter: React.FC<{ state: DocumentMakerState }> = ({
           website={state.university.website}
           institutionCode={state.university.institutionCode}
           logoUrl={state.logoUrl}
-          label="OFFICIAL SEAL"
+          label="ADMISSIONS"
           size={100}
         />
       </div>

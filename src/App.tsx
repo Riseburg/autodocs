@@ -492,6 +492,8 @@ export const App: React.FC = () => {
             ...prev.documentStyle,
             sealStyle:
               grabbed.styleHints?.sealStyle ?? prev.documentStyle.sealStyle,
+            headingFont:
+              grabbed.styleHints?.headingFont ?? prev.documentStyle.headingFont,
           },
           records: {
             ...fresh,

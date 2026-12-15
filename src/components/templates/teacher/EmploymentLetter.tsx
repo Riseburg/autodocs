@@ -128,7 +128,7 @@ export const EmploymentLetter: React.FC<{ state: DocumentMakerState }> = ({
           website={state.university.website}
           institutionCode={state.university.institutionCode}
           logoUrl={state.logoUrl}
-          label="HR VERIFIED"
+          label="HUMAN RESOURCES"
           size={94}
         />
       </div>

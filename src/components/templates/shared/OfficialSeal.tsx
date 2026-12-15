@@ -51,7 +51,7 @@ export const OfficialSeal: React.FC<OfficialSealProps> = ({
   website = '',
   institutionCode = '',
   logoUrl = null,
-  label = 'OFFICIAL SEAL',
+  label = 'REGISTRAR',
   size = 96,
 }) => {
   const uid = useId().replace(/:/g, '');
@@ -113,10 +113,10 @@ export const OfficialSeal: React.FC<OfficialSealProps> = ({
   const bottomText = cleanCode && cleanSite
     ? `CODE ${cleanCode} • ${cleanSite}`
     : cleanSite
-      ? `${cleanSite} • VERIFIED`
+      ? `REGISTRAR • ${cleanSite}`
       : cleanCode
-        ? `INST CODE ${cleanCode} • VERIFIED`
-        : 'VERIFIED • OFFICIAL';
+        ? `INST CODE ${cleanCode} • REGISTRAR`
+        : 'OFFICE OF THE REGISTRAR';
   const topArcId = `seal-top-${uid}`;
   const bottomArcId = `seal-bot-${uid}`;
   const monogram = getUniversityMonogram(universityName);

@@ -88,6 +88,7 @@ export interface DocumentStyle {
   sealMode?: SealMode;
   sealCropEmblem?: boolean;
   sealRing?: boolean;
+  headingFont?: 'serif' | 'sans';
   logoShape: LogoShape;
   showWatermark: boolean;
   courseCount: number;
