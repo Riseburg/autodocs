@@ -388,6 +388,37 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
             2. Office &amp; Employee Info
           </h3>
+          <div>
+            <label
+              htmlFor="office-grab-url"
+              className="block text-[11px] font-medium text-slate-400 mb-1"
+            >
+              Company Website (Auto-Grab)
+            </label>
+            <div className="flex gap-1.5">
+              <input
+                id="office-grab-url"
+                type="url"
+                value={uniUrlInput}
+                onChange={(e) => setUniUrlInput(e.target.value)}
+                placeholder="https://company.com"
+                className="flex-1 min-w-0 rounded-md bg-[#0f1117] border border-slate-700/80 px-2.5 py-1.5 text-xs text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-blue-500"
+              />
+              <button
+                type="button"
+                disabled={isGrabbing || !uniUrlInput.trim()}
+                onClick={() => onGrabUniversity(uniUrlInput)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-xs font-semibold text-white shrink-0 cursor-pointer"
+              >
+                {isGrabbing ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Globe className="w-3.5 h-3.5" />
+                )}
+                Grab
+              </button>
+            </div>
+          </div>
           <InputField
             id="office-company"
             label="Company Name"

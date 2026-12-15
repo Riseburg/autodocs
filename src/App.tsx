@@ -427,6 +427,16 @@ export const App: React.FC = () => {
             institutionCode:
               grabbed.institutionCode ?? prev.university.institutionCode,
           },
+          office:
+            prev.mode === 'office'
+              ? {
+                  ...prev.office,
+                  companyName: grabbed.name ?? prev.office.companyName,
+                  companyAddress: grabbed.address ?? prev.office.companyAddress,
+                  companyPhone: grabbed.phone ?? prev.office.companyPhone,
+                  companyWebsite: grabbed.website ?? prev.office.companyWebsite,
+                }
+              : prev.office,
           studentIdPattern:
             grabbed.studentIdExample ?? prev.studentIdPattern,
           employeeIdPattern:
