@@ -3,6 +3,7 @@ import { Minus, Plus, RotateCcw } from 'lucide-react';
 import type {
   DocumentId,
   DocumentMakerState,
+  OfficeTab,
   StudentTab,
   TeacherTab,
 } from '../types/document';
@@ -18,6 +19,10 @@ import { EmploymentLetter } from './templates/teacher/EmploymentLetter';
 import { SalaryStatement } from './templates/teacher/SalaryStatement';
 import { ExtraPlaceholder } from './templates/teacher/ExtraPlaceholder';
 import { FacultyIdBack, FacultyIdFront } from './templates/teacher/FacultyIdCard';
+import { JobOfferLetter } from './templates/office/JobOfferLetter';
+import { NocLetter } from './templates/office/NocLetter';
+import { RecommendationLetter } from './templates/office/RecommendationLetter';
+import { OfficeIdCardBack, OfficeIdCardFront } from './templates/office/OfficeIdCard';
 
 export interface ExportableDocDescriptor {
   id: DocumentId;
@@ -106,6 +111,61 @@ export function getActiveModeDocs(state: DocumentMakerState): ExportableDocDescr
     ];
   }
 
+  if (state.mode === 'office') {
+    return [
+      {
+        id: 'job-offer',
+        title: 'Job Offer Letter',
+        shortLabel: 'Job Offer',
+        filename: 'Job_Offer_Letter',
+        isIdCard: false,
+        baseWidth: 816,
+        baseHeight: 1056,
+        render: () => <JobOfferLetter state={state} />,
+      },
+      {
+        id: 'noc-letter',
+        title: 'NOC Letter',
+        shortLabel: 'NOC',
+        filename: 'NOC_Letter',
+        isIdCard: false,
+        baseWidth: 816,
+        baseHeight: 1056,
+        render: () => <NocLetter state={state} />,
+      },
+      {
+        id: 'recommendation',
+        title: 'Recommendation Letter',
+        shortLabel: 'Recommendation',
+        filename: 'Recommendation_Letter',
+        isIdCard: false,
+        baseWidth: 816,
+        baseHeight: 1056,
+        render: () => <RecommendationLetter state={state} />,
+      },
+      {
+        id: 'office-id-front',
+        title: 'Office ID (Front)',
+        shortLabel: 'ID Front',
+        filename: 'Office_ID_Front',
+        isIdCard: true,
+        baseWidth: 340,
+        baseHeight: 540,
+        render: () => <OfficeIdCardFront state={state} />,
+      },
+      {
+        id: 'office-id-back',
+        title: 'Office ID (Back)',
+        shortLabel: 'ID Back',
+        filename: 'Office_ID_Back',
+        isIdCard: true,
+        baseWidth: 340,
+        baseHeight: 540,
+        render: () => <OfficeIdCardBack state={state} />,
+      },
+    ];
+  }
+
   return [
     {
       id: 'certificate',
@@ -167,6 +227,7 @@ interface CanvasWorkspaceProps {
   registerExportRef: (id: DocumentId, el: HTMLDivElement | null) => void;
   onStudentTabChange: (tab: StudentTab) => void;
   onTeacherTabChange: (tab: TeacherTab) => void;
+  onOfficeTabChange: (tab: OfficeTab) => void;
   onZoomChange: (nextZoom: number) => void;
   onDownloadSingle: (id: DocumentId, filename: string) => void;
   onDownloadSinglePdf: (id: DocumentId, filename: string) => void;
@@ -179,11 +240,13 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   registerExportRef,
   onStudentTabChange,
   onTeacherTabChange,
+  onOfficeTabChange,
   onZoomChange,
   onDownloadSingle,
   onDownloadSinglePdf,
 }) => {
   const isStudent = state.mode === 'student';
+  const isOffice = state.mode === 'office';
 
   const visibleDocs = allDocs.filter((doc) => {
     if (isStudent) {
@@ -194,6 +257,16 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
         return doc.id === 'admission' || doc.id === 'enrollment';
       }
       return doc.id === 'student-id-front' || doc.id === 'student-id-back';
+    }
+    if (isOffice) {
+      if (state.officeTab === 'letters') {
+        return (
+          doc.id === 'job-offer' ||
+          doc.id === 'noc-letter' ||
+          doc.id === 'recommendation'
+        );
+      }
+      return doc.id === 'office-id-front' || doc.id === 'office-id-back';
     }
     if (state.teacherTab === 'core') {
       return doc.id === 'certificate' || doc.id === 'employment' || doc.id === 'salary';
@@ -214,6 +287,11 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
     { id: 'core', label: 'Core Documents (3)' },
     { id: 'extra', label: 'Extra Documents' },
     { id: 'id', label: 'Faculty ID Card' },
+  ];
+
+  const officeTabs: { id: OfficeTab; label: string }[] = [
+    { id: 'letters', label: 'Office Letters (3)' },
+    { id: 'id', label: 'Office ID Card' },
   ];
 
   return (
@@ -242,7 +320,24 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                   {t.label}
                 </button>
               ))
-            : teacherTabs.map((t) => (
+            : isOffice
+              ? officeTabs.map((t) => (
+                  <button
+                    key={t.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={state.officeTab === t.id}
+                    onClick={() => onOfficeTabChange(t.id)}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                      state.officeTab === t.id
+                        ? 'bg-blue-600 text-white shadow'
+                        : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))
+              : teacherTabs.map((t) => (
                 <button
                   key={t.id}
                   role="tab"

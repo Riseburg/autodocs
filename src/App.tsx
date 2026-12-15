@@ -802,6 +802,9 @@ export const App: React.FC = () => {
           onTeacherTabChange={(teacherTab) =>
             updateState((p) => ({ ...p, teacherTab }))
           }
+          onOfficeTabChange={(officeTab) =>
+            updateState((p) => ({ ...p, officeTab }))
+          }
           onZoomChange={(zoom) => updateState((p) => ({ ...p, zoom }))}
           onDownloadSingle={handleDownloadSingle}
           onDownloadSinglePdf={handleDownloadSinglePdf}

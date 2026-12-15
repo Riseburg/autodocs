@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Archive,
+  Briefcase,
   Columns,
   Download,
   FileText,
@@ -72,6 +73,18 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           <UserCheck className="w-3.5 h-3.5" />
           Teacher
+        </button>
+        <button
+          type="button"
+          onClick={() => onModeChange('office')}
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer ${
+            mode === 'office'
+              ? 'bg-blue-600 text-white shadow-sm'
+              : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+          }`}
+        >
+          <Briefcase className="w-3.5 h-3.5" />
+          Office
         </button>
       </div>
 

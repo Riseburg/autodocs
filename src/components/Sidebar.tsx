@@ -190,6 +190,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onGrabFaculty,
 }) => {
   const isStudent = state.mode === 'student';
+  const isOffice = state.mode === 'office';
   const [uniUrlInput, setUniUrlInput] = useState('');
   const [curriculumUrlInput, setCurriculumUrlInput] = useState('');
   const [facultyUrlInput, setFacultyUrlInput] = useState('');
@@ -382,7 +383,123 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <hr className="border-slate-800" />
 
       {/* 2. Academic / Employment Context (Child of University) */}
-      {isStudent ? (
+      {isOffice ? (
+        <section className="space-y-2.5">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+            2. Office &amp; Employee Info
+          </h3>
+          <InputField
+            id="office-company"
+            label="Company Name"
+            value={state.office.companyName}
+            onChange={(v) =>
+              onChange((p) => ({ ...p, office: { ...p.office, companyName: v } }))
+            }
+          />
+          <InputField
+            id="office-addr"
+            label="Company Address"
+            value={state.office.companyAddress}
+            onChange={(v) =>
+              onChange((p) => ({ ...p, office: { ...p.office, companyAddress: v } }))
+            }
+          />
+          <div className="grid grid-cols-2 gap-2">
+            <InputField
+              id="office-phone"
+              label="Company Phone"
+              value={state.office.companyPhone}
+              onChange={(v) =>
+                onChange((p) => ({ ...p, office: { ...p.office, companyPhone: v } }))
+              }
+            />
+            <InputField
+              id="office-web"
+              label="Website"
+              value={state.office.companyWebsite}
+              onChange={(v) =>
+                onChange((p) => ({ ...p, office: { ...p.office, companyWebsite: v } }))
+              }
+            />
+          </div>
+          <InputField
+            id="office-emp-name"
+            label="Employee Name"
+            value={state.office.employeeName}
+            onChange={(v) =>
+              onChange((p) => ({ ...p, office: { ...p.office, employeeName: v } }))
+            }
+          />
+          <div className="grid grid-cols-2 gap-2">
+            <InputField
+              id="office-emp-id"
+              label="Employee ID"
+              value={state.office.employeeId}
+              onChange={(v) =>
+                onChange((p) => ({ ...p, office: { ...p.office, employeeId: v } }))
+              }
+            />
+            <InputField
+              id="office-salary"
+              label="Annual Salary"
+              value={state.office.salary}
+              onChange={(v) =>
+                onChange((p) => ({ ...p, office: { ...p.office, salary: v } }))
+              }
+            />
+          </div>
+          <InputField
+            id="office-title"
+            label="Job Title"
+            value={state.office.jobTitle}
+            onChange={(v) =>
+              onChange((p) => ({ ...p, office: { ...p.office, jobTitle: v } }))
+            }
+          />
+          <InputField
+            id="office-dept"
+            label="Department"
+            value={state.office.department}
+            onChange={(v) =>
+              onChange((p) => ({ ...p, office: { ...p.office, department: v } }))
+            }
+          />
+          <div className="grid grid-cols-2 gap-2">
+            <InputField
+              id="office-mgr"
+              label="Manager Name"
+              value={state.office.managerName}
+              onChange={(v) =>
+                onChange((p) => ({ ...p, office: { ...p.office, managerName: v } }))
+              }
+            />
+            <InputField
+              id="office-join"
+              label="Joining / Start Date"
+              value={state.office.joiningDate}
+              onChange={(v) =>
+                onChange((p) => ({ ...p, office: { ...p.office, joiningDate: v } }))
+              }
+            />
+          </div>
+          <InputField
+            id="office-noc-purpose"
+            label="NOC Purpose"
+            value={state.office.nocPurpose}
+            onChange={(v) =>
+              onChange((p) => ({ ...p, office: { ...p.office, nocPurpose: v } }))
+            }
+          />
+          <InputField
+            id="office-noc-dates"
+            label="NOC Approved Dates"
+            value={state.office.nocDates}
+            onChange={(v) =>
+              onChange((p) => ({ ...p, office: { ...p.office, nocDates: v } }))
+            }
+          />
+        </section>
+      ) : isStudent ? (
         <>
           <section className="space-y-2.5">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">

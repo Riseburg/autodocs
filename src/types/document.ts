@@ -1,7 +1,8 @@
-export type AppMode = 'student' | 'teacher';
+export type AppMode = 'student' | 'teacher' | 'office';
 
 export type StudentTab = 'standard' | 'extra' | 'id';
 export type TeacherTab = 'core' | 'extra' | 'id';
+export type OfficeTab = 'letters' | 'id';
 
 export type StudentDocumentId =
   | 'tuition'
@@ -19,7 +20,14 @@ export type TeacherDocumentId =
   | 'faculty-id-front'
   | 'faculty-id-back';
 
-export type DocumentId = StudentDocumentId | TeacherDocumentId;
+export type OfficeDocumentId =
+  | 'job-offer'
+  | 'noc-letter'
+  | 'recommendation'
+  | 'office-id-front'
+  | 'office-id-back';
+
+export type DocumentId = StudentDocumentId | TeacherDocumentId | OfficeDocumentId;
 
 export type IdCardLayout = 'classic' | 'modern' | 'minimal';
 export type PhotoShape = 'square' | 'rounded' | 'circle';
@@ -55,6 +63,24 @@ export interface TeacherInfo {
   position: string;
   college: string;
   hireDate: string;
+}
+
+export interface OfficeInfo {
+  companyName: string;
+  companyAddress: string;
+  companyPhone: string;
+  companyWebsite: string;
+  employeeName: string;
+  employeeId: string;
+  employeeAddress: string;
+  jobTitle: string;
+  department: string;
+  managerName: string;
+  managerTitle: string;
+  joiningDate: string;
+  salary: string;
+  nocPurpose: string;
+  nocDates: string;
 }
 
 export interface DateInfo {
@@ -153,6 +179,7 @@ export interface DocumentMakerState {
   mode: AppMode;
   studentTab: StudentTab;
   teacherTab: TeacherTab;
+  officeTab: OfficeTab;
   zoom: number;
   includeIdInBundle: boolean;
   logoUrl: string | null;
@@ -165,6 +192,7 @@ export interface DocumentMakerState {
   university: UniversityInfo;
   student: StudentInfo;
   teacher: TeacherInfo;
+  office: OfficeInfo;
   dates: DateInfo;
   idCard: IdCardDetails;
   idCardStyle: IdCardStyle;
