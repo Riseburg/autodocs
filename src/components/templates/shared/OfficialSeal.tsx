@@ -256,11 +256,13 @@ export const OfficialSeal: React.FC<OfficialSealProps> = ({
       {logoUrl && (
         <div
           style={{
-            width: Math.round(size * 0.32),
-            height: Math.round(size * 0.32),
-            marginBottom: Math.round(size * 0.08),
+            width: Math.round(size * 0.36),
+            height: Math.round(size * 0.36),
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -54%)',
           }}
-          className="absolute inset-0 m-auto flex items-center justify-center rounded-full overflow-hidden"
+          className="absolute flex items-center justify-center overflow-hidden"
         >
           <img
             src={processedLogoUrl ?? logoUrl}
