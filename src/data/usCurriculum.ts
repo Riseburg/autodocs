@@ -619,6 +619,9 @@ export function createInitialState(): DocumentMakerState {
     },
     documentStyle: {
       sealStyle: 'brand',
+      sealMode: 'stamp',
+      sealCropEmblem: true,
+      sealRing: true,
       logoShape: 'auto',
       showWatermark: true,
       courseCount: counts.courses,

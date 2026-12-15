@@ -26,6 +26,7 @@ export type PhotoShape = 'square' | 'rounded' | 'circle';
 export type PhotoPosition = 'top' | 'center';
 export type SignatureFont = 'cursive' | 'serif' | 'sans';
 export type SealStyle = 'brand' | 'red' | 'navy' | 'gold' | 'none';
+export type SealMode = 'stamp' | 'outline';
 export type LogoShape = 'auto' | 'circle' | 'square' | 'wide';
 
 export interface UniversityInfo {
@@ -84,6 +85,9 @@ export interface IdCardStyle {
 
 export interface DocumentStyle {
   sealStyle: SealStyle;
+  sealMode?: SealMode;
+  sealCropEmblem?: boolean;
+  sealRing?: boolean;
   logoShape: LogoShape;
   showWatermark: boolean;
   courseCount: number;

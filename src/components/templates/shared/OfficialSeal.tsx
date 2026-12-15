@@ -1,6 +1,20 @@
-import React, { useId, useState } from 'react';
-import type { LogoShape, SealStyle } from '../../../types/document';
+import React, { useEffect, useId, useState } from 'react';
+import type { LogoShape, SealMode, SealStyle } from '../../../types/document';
 import { getSealPalette } from '../../../utils/svgHelpers';
+import { processSealRgba } from '../../../utils/sealProcessor';
+
+function hexToRgbTuple(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '');
+  if (clean.length === 6) {
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    if (!Number.isNaN(r) && !Number.isNaN(g) && !Number.isNaN(b)) {
+      return [r, g, b];
+    }
+  }
+  return [30, 58, 138];
+}
 
 function getUniversityMonogram(universityName: string): string {
   return (
@@ -16,6 +30,9 @@ function getUniversityMonogram(universityName: string): string {
 interface OfficialSealProps {
   universityName: string;
   sealStyle: SealStyle;
+  sealMode?: SealMode;
+  sealCropEmblem?: boolean;
+  sealRing?: boolean;
   brandColor?: string;
   website?: string;
   institutionCode?: string;
@@ -27,6 +44,9 @@ interface OfficialSealProps {
 export const OfficialSeal: React.FC<OfficialSealProps> = ({
   universityName,
   sealStyle,
+  sealMode = 'stamp',
+  sealCropEmblem = true,
+  sealRing = true,
   brandColor = '#1e3a8a',
   website = '',
   institutionCode = '',
@@ -36,6 +56,54 @@ export const OfficialSeal: React.FC<OfficialSealProps> = ({
 }) => {
   const uid = useId().replace(/:/g, '');
   const palette = getSealPalette(sealStyle, brandColor);
+  const [processedLogoUrl, setProcessedLogoUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!logoUrl || !palette) {
+      setProcessedLogoUrl(null);
+      return;
+    }
+    let cancelled = false;
+    const img = new Image();
+    img.onload = () => {
+      if (cancelled) return;
+      const w = img.naturalWidth || 128;
+      const h = img.naturalHeight || 128;
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.drawImage(img, 0, 0, w, h);
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const result = processSealRgba(
+        { data: imgData.data, width: w, height: h },
+        {
+          mode: sealMode,
+          cropEmblem: sealCropEmblem,
+          ring: false,
+          transparent: true,
+          inkColor: hexToRgbTuple(palette.stroke),
+        },
+      );
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = result.width;
+      outCanvas.height = result.height;
+      const outCtx = outCanvas.getContext('2d');
+      if (!outCtx) return;
+      const outImg = outCtx.createImageData(result.width, result.height);
+      outImg.data.set(result.data);
+      outCtx.putImageData(outImg, 0, 0);
+      if (!cancelled) {
+        setProcessedLogoUrl(outCanvas.toDataURL('image/png'));
+      }
+    };
+    img.src = logoUrl;
+    return () => {
+      cancelled = true;
+    };
+  }, [logoUrl, sealMode, sealCropEmblem, palette?.stroke]);
+
   if (!palette) return null;
 
   const upper = universityName.toUpperCase();
@@ -95,16 +163,18 @@ export const OfficialSeal: React.FC<OfficialSealProps> = ({
           stroke={palette.stroke}
           strokeWidth="1.4"
         />
-        <circle
-          cx="60"
-          cy="60"
-          r="28.5"
-          fill="none"
-          stroke={palette.stroke}
-          strokeWidth="0.6"
-          strokeDasharray="1.2 1.6"
-          opacity="0.7"
-        />
+        {sealRing && (
+          <circle
+            cx="60"
+            cy="60"
+            r="28.5"
+            fill="none"
+            stroke={palette.stroke}
+            strokeWidth="0.6"
+            strokeDasharray="1.2 1.6"
+            opacity="0.7"
+          />
+        )}
         {/* Separator Stars */}
         <text x="14" y="63" textAnchor="middle" fill={palette.text} fontSize="6">
           ★
@@ -193,9 +263,9 @@ export const OfficialSeal: React.FC<OfficialSealProps> = ({
           className="absolute inset-0 m-auto flex items-center justify-center rounded-full overflow-hidden"
         >
           <img
-            src={logoUrl}
+            src={processedLogoUrl ?? logoUrl}
             alt={`${universityName} seal emblem`}
-            className="w-full h-full object-contain grayscale contrast-125 opacity-75 mix-blend-multiply"
+            className="w-full h-full object-contain opacity-90 mix-blend-multiply"
           />
         </div>
       )}

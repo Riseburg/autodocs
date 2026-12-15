@@ -1088,6 +1088,68 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </select>
         </div>
 
+        <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+          <div>
+            <label
+              htmlFor="seal-mode"
+              className="block text-[11px] font-medium text-slate-400 mb-1"
+            >
+              Seal Mode
+            </label>
+            <select
+              id="seal-mode"
+              value={state.documentStyle.sealMode ?? 'stamp'}
+              onChange={(e) =>
+                onChange((p) => ({
+                  ...p,
+                  documentStyle: {
+                    ...p.documentStyle,
+                    sealMode: e.target.value as 'stamp' | 'outline',
+                  },
+                }))
+              }
+              className="w-full rounded-md bg-[#0f1117] border border-slate-700/80 px-2 py-1 text-xs text-slate-100"
+            >
+              <option value="stamp">Stamp (Ink)</option>
+              <option value="outline">Outline (Line Art)</option>
+            </select>
+          </div>
+          <div className="flex flex-col justify-end gap-1 pb-0.5">
+            <label className="flex items-center gap-1.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={state.documentStyle.sealCropEmblem ?? true}
+                onChange={(e) =>
+                  onChange((p) => ({
+                    ...p,
+                    documentStyle: {
+                      ...p.documentStyle,
+                      sealCropEmblem: e.target.checked,
+                    },
+                  }))
+                }
+              />
+              Smart Emblem Crop
+            </label>
+            <label className="flex items-center gap-1.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={state.documentStyle.sealRing ?? true}
+                onChange={(e) =>
+                  onChange((p) => ({
+                    ...p,
+                    documentStyle: {
+                      ...p.documentStyle,
+                      sealRing: e.target.checked,
+                    },
+                  }))
+                }
+              />
+              Double-Ring Border
+            </label>
+          </div>
+        </div>
+
         <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
           <input
             type="checkbox"
