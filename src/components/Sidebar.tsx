@@ -767,7 +767,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           4. Media & Signatures
         </h3>
         <ImageUploadField
-          label="University Logo"
+          label={isOffice ? 'Company Logo' : 'University Logo'}
           value={state.logoUrl}
           maxDimension={512}
           onUpload={(url) =>
@@ -778,7 +778,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
           }
         />
         <ImageUploadField
-          label={isStudent ? 'Student Photo' : 'Teacher Photo'}
+          label={
+            isStudent
+              ? 'Student Photo'
+              : isOffice
+                ? 'Employee Photo'
+                : 'Teacher Photo'
+          }
           value={isStudent ? state.studentPhotoUrl : state.teacherPhotoUrl}
           maxDimension={800}
           onUpload={(url) =>
@@ -801,7 +807,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClear={() => onChange((p) => ({ ...p, personSignatureUrl: null }))}
         />
         <ImageUploadField
-          label="Dean Signature"
+          label={isOffice ? 'Manager Signature' : 'Dean Signature'}
           value={state.deanSignatureUrl}
           maxDimension={512}
           stripWhiteBackground
@@ -809,7 +815,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClear={() => onChange((p) => ({ ...p, deanSignatureUrl: null }))}
         />
         <ImageUploadField
-          label="Registrar Signature"
+          label={isOffice ? 'HR Director Signature' : 'Registrar Signature'}
           value={state.registrarSignatureUrl}
           maxDimension={512}
           stripWhiteBackground
@@ -862,27 +868,56 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Authority Names (Custom Fallback / Override) */}
       <section className="space-y-2.5">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
-          Authorities (Dean & Registrar)
+          {isOffice ? 'HR & Manager Signatories' : 'Authorities (Dean & Registrar)'}
         </h3>
-        <InputField
-          id="auth-dean"
-          label="Dean Name"
-          value={state.records.deanName}
-          onChange={(v) =>
-            onChange((p) => ({ ...p, records: { ...p.records, deanName: v } }))
-          }
-        />
-        <InputField
-          id="auth-registrar"
-          label="Registrar Name"
-          value={state.records.registrarName}
-          onChange={(v) =>
-            onChange((p) => ({
-              ...p,
-              records: { ...p.records, registrarName: v },
-            }))
-          }
-        />
+        {isOffice ? (
+          <>
+            <InputField
+              id="auth-hr"
+              label="HR Director Name"
+              value={state.records.hrDirectorName}
+              onChange={(v) =>
+                onChange((p) => ({
+                  ...p,
+                  records: { ...p.records, hrDirectorName: v },
+                }))
+              }
+            />
+            <InputField
+              id="auth-mgr-title"
+              label="Manager Title"
+              value={state.office.managerTitle}
+              onChange={(v) =>
+                onChange((p) => ({
+                  ...p,
+                  office: { ...p.office, managerTitle: v },
+                }))
+              }
+            />
+          </>
+        ) : (
+          <>
+            <InputField
+              id="auth-dean"
+              label="Dean Name"
+              value={state.records.deanName}
+              onChange={(v) =>
+                onChange((p) => ({ ...p, records: { ...p.records, deanName: v } }))
+              }
+            />
+            <InputField
+              id="auth-registrar"
+              label="Registrar Name"
+              value={state.records.registrarName}
+              onChange={(v) =>
+                onChange((p) => ({
+                  ...p,
+                  records: { ...p.records, registrarName: v },
+                }))
+              }
+            />
+          </>
+        )}
       </section>
 
       <hr className="border-slate-800" />
