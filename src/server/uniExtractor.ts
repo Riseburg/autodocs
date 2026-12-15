@@ -260,6 +260,10 @@ function decodeHtmlEntities(str: string): string {
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/&ndash;/g, '–')
+    .replace(/&mdash;/g, '—')
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -544,17 +548,30 @@ export function extractUniversityMetadata(
 
   // 2. Meta tags & <title>
   if (!name) {
-    name = extractMetaContent(html, 'og:site_name');
+    const siteName = extractMetaContent(html, 'og:site_name');
+    if (siteName) name = decodeHtmlEntities(siteName);
   }
   if (!name) {
     const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
     if (titleMatch?.[1]) {
-      const rawTitle = decodeHtmlEntities(titleMatch[1]);
-      const segments = rawTitle.split(/\s*[|\-–—]\s*/);
-      name =
-        segments.find((s) => /univ|college|institute|tech/i.test(s)) ??
-        segments[0];
+      name = decodeHtmlEntities(titleMatch[1]);
     }
+  }
+  if (name) {
+    const rawName = decodeHtmlEntities(name);
+    const segments = rawName
+      .split(/\s*(?:\||::|–|—|\s-\s)\s*/)
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0 && !/^(?:home|welcome|official website|index)$/i.test(s));
+    const uniSegments = segments.filter((s) =>
+      /univ|college|institute|tech|academy|school/i.test(s),
+    );
+    const preferred =
+      uniSegments.find((s) => /^[\x20-\x7E]+$/.test(s)) ??
+      uniSegments[0] ??
+      segments.find((s) => /^[\x20-\x7E]+$/.test(s)) ??
+      segments[0];
+    if (preferred) name = preferred;
   }
 
   // 3. <address>, <footer>, or US street/city/state/zip text fallback

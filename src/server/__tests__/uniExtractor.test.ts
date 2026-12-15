@@ -416,4 +416,18 @@ describe('uniExtractor', () => {
       registrarName: 'Marcus V. Reed',
     });
   });
+
+  it('cleans "::" home prefixes and bilingual HTML-entity titles for university names', () => {
+    const duMeta = extractUniversityMetadata(
+      '<html><head><title>Home :: Dhaka University</title></head></html>',
+      new URL('https://du.ac.bd'),
+    );
+    expect(duMeta.name).toBe('Dhaka University');
+
+    const cuMeta = extractUniversityMetadata(
+      '<html><head><title>University of Chittagong &#8211; চট্টগ্রাম বিশ্ববিদ্যালয়</title></head></html>',
+      new URL('https://cu.ac.bd'),
+    );
+    expect(cuMeta.name).toBe('University of Chittagong');
+  });
 });
